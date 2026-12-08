@@ -1,16 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Golden Hour Street Soccer — a 5-a-side street soccer game for the
+// make.fun "Make the best soccer game" bounty. Sunset FC in orange takes
+// on Harbor FC in blue under the floodlights: the player steers the Sunset
+// footballer nearest the ball, threads passes, sprints on a stamina bar,
+// and holds to charge shots that the keeper dives and parries.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// This file is the entrypoint. It gathers the playable game from game/
+// (game/index.html and its ES modules for the pitch, players, ball,
+// keeper AI, crowd and synthesised WebAudio sounds) and the four
+// screenshots from screenshots/, copies them into the output directory,
+// and writes dossier.json there using the vendored make.fun library —
+// that dossier is the summary the judge reads. Run it from this
+// directory with MAKEFUN_OUTPUT_DIR pointing at an empty directory.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
